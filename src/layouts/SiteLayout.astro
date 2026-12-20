@@ -37,6 +37,10 @@ const { title = "MisterDatos | Sitio Web Oficial", description } = Astro.props;
 				--surface-page: #1b1220;
 				--surface-panel: #24172a;
 				--surface-raised: #2d1d35;
+				--text-primary: #ffffff;
+				--text-secondary: rgb(255 255 255 / 78%);
+				--text-muted: rgb(255 255 255 / 58%);
+				--color-ink: #1b1220;
 				--font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
 					sans-serif;
 				--home-content-max: 1200px;
@@ -44,6 +48,22 @@ const { title = "MisterDatos | Sitio Web Oficial", description } = Astro.props;
 				--home-section-space: clamp(1.25rem, 4vw, 2.5rem);
 				--home-content-gap: clamp(0.75rem, 2vw, 1.25rem);
 				--transition: all 0.25s ease;
+			}
+
+			html[data-theme="light"] {
+				color-scheme: light;
+				--color-primary: #6e35bd;
+				--color-primary-soft: #542990;
+				--color-dark: #f3effa;
+				--color-accent: #6e35bd;
+				--color-white: #2d1d3a;
+				--surface-page: #fbf9ff;
+				--surface-panel: #f3effa;
+				--surface-raised: #ece5f6;
+				--text-primary: #2d1d3a;
+				--text-secondary: #4d3e5b;
+				--text-muted: #71657c;
+				--color-ink: #ffffff;
 			}
 
 			* {
@@ -69,6 +89,88 @@ const { title = "MisterDatos | Sitio Web Oficial", description } = Astro.props;
 				color: var(--color-white);
 				overflow-x: hidden;
 				line-height: 1.5;
+			}
+
+			html[data-theme="light"] body {
+				color: var(--text-primary);
+			}
+
+			html[data-theme="light"] :is(
+				h1, h2, h3, p, a, span, time, li, label, button, input, textarea,
+				select, blockquote, figcaption, small, strong
+			) {
+				color: var(--text-primary);
+			}
+
+			html[data-theme="light"] a {
+				color: var(--color-primary);
+			}
+
+			html[data-theme="light"] .navbar::before {
+				background: rgb(243 239 250 / 94%);
+			}
+
+			html[data-theme="light"] :is(
+				.nav-panel, .search-wrapper, .blog-card, .post-card, .fanart-card,
+				.fanart-caption, .empty-state, dialog
+			) {
+				background-color: var(--surface-panel);
+			}
+
+			html[data-theme="light"] .empty-state {
+				background: var(--surface-panel);
+			}
+
+			html[data-theme="light"] :is(
+				.nav-panel, .search-wrapper, .blog-card, .fanart-card, dialog
+			) {
+				border-color: rgb(110 53 189 / 22%);
+			}
+
+			html[data-theme="light"] :is(
+				.menu-toggle, .control-btn, .social-icon, .category, .category-badge,
+				.read-more, .gallery-link, .btn-all, .artist-social-link
+			) {
+				background-color: rgb(110 53 189 / 9%);
+				color: var(--color-primary);
+			}
+
+			html[data-theme="light"] :is(
+				.nav-links a, .blog-card .post-title, .blog-card .post-description,
+				.blog-card .post-date, .blog-intro h1, .fanart-header h1,
+				.fanart-caption h2, .blog-header .section-title, .marquee-header h2,
+				.post-container .section-title, .post-container .prose code,
+				.post-container .article-body, .fanart-caption, .fanart-caption .artist-row p,
+				.fanart-caption time, .post-container .post-meta, .post-container .back-link,
+				.post-container .prose, .post-container .prose p, .post-container .prose h2,
+				.post-container .prose h3, .post-container .prose blockquote,
+				.empty-state, .empty-title, .copyright, .search-info, #blog-search
+			) {
+				color: var(--text-primary);
+			}
+
+			html[data-theme="light"] .eyebrow {
+				color: var(--color-primary);
+			}
+
+			html[data-theme="light"] .post-container .prose code {
+				background: var(--surface-raised);
+			}
+
+			html[data-theme="light"] dialog.fanart-dialog {
+				background: transparent;
+			}
+
+			html[data-theme="light"] #blog-search::placeholder {
+				color: var(--text-muted);
+			}
+
+			html[data-theme="light"] :is(.post-card .post-title, .post-card .read-article, .tile-credit) {
+				color: #ffffff;
+			}
+
+			html[data-theme="light"] .view-hint {
+				color: #ffffff;
 			}
 
 			header {

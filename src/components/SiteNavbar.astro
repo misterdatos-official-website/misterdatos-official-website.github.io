@@ -51,7 +51,22 @@ const currentPath = Astro.url.pathname;
           >Fanart</a>
         </li>
       </ul>
-
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label="Cambiar al tema claro"
+        title="Cambiar al tema claro"
+      >
+        <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+        </svg>
+        <span class="theme-toggle-label">Tema claro</span>
+      </button>
     </div>
   </div>
 </nav>
@@ -99,6 +114,11 @@ const currentPath = Astro.url.pathname;
     width: clamp(145px, 19vw, 205px);
     height: auto;
     object-fit: contain;
+  }
+
+  html[data-theme="light"] .logo img {
+    filter: brightness(0) saturate(100%) invert(14%) sepia(15%) saturate(1600%)
+      hue-rotate(232deg) brightness(92%) contrast(91%);
   }
 
   .nav-panel {
@@ -160,6 +180,64 @@ const currentPath = Astro.url.pathname;
     background: var(--color-primary);
     content: "";
     transform: translateY(-50%);
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgb(165 136 255 / 38%);
+    border-radius: 999px;
+    background: rgb(165 136 255 / 10%);
+    color: #e0d7ff;
+    font: 600 0.88rem/1.2 system-ui, sans-serif;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-primary);
+    background: rgb(165 136 255 / 20%);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid #c6b5ff;
+    outline-offset: 4px;
+  }
+
+  .theme-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+
+  .theme-icon-dark {
+    display: none;
+  }
+
+  html[data-theme="light"] .theme-toggle {
+    border-color: rgb(110 53 189 / 28%);
+    background: rgb(110 53 189 / 8%);
+    color: var(--color-primary);
+  }
+
+  html[data-theme="light"] .theme-toggle:hover {
+    background: rgb(110 53 189 / 15%);
+  }
+
+  html[data-theme="light"] .theme-icon-light {
+    display: none;
+  }
+
+  html[data-theme="light"] .theme-icon-dark {
+    display: block;
   }
 
   .menu-toggle {
@@ -237,7 +315,8 @@ const currentPath = Astro.url.pathname;
   }
 
   .menu-toggle:focus-visible,
-  .nav-links a:focus-visible {
+  .nav-links a:focus-visible,
+  .theme-toggle:focus-visible {
     outline: 2px solid #c6b5ff;
     outline-offset: 4px;
   }
@@ -278,6 +357,11 @@ const currentPath = Astro.url.pathname;
       gap: clamp(1rem, 2.5vw, 2.5rem);
     }
 
+    .theme-toggle {
+      flex: 0 0 auto;
+      font-size: 0.82rem;
+    }
+
     .nav-links a {
       padding: 0.7rem 0;
       font-size: 0.92rem;
@@ -298,7 +382,8 @@ const currentPath = Astro.url.pathname;
     .nav-panel,
     .nav-backdrop,
     .menu-toggle span,
-    .nav-links a {
+    .nav-links a,
+    .theme-toggle {
       transition: none;
     }
   }
@@ -309,6 +394,8 @@ const currentPath = Astro.url.pathname;
   const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
   const navBackdrop = document.querySelector<HTMLButtonElement>(".nav-backdrop");
   const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-links a");
+  const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const themeToggleLabel = themeToggle?.querySelector(".theme-toggle-label");
   let previousHtmlOverflowY: string | null = null;
   let previousBodyOverflow: string | null = null;
 
@@ -332,6 +419,27 @@ const currentPath = Astro.url.pathname;
     menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
   };
+
+  const updateThemeControl = () => {
+    const isLight = document.documentElement.dataset.theme === "light";
+    const nextThemeLabel = isLight ? "Tema oscuro" : "Tema claro";
+    themeToggle?.setAttribute("aria-label", `Cambiar al ${nextThemeLabel.toLowerCase()}`);
+    themeToggle?.setAttribute("title", `Cambiar al ${nextThemeLabel.toLowerCase()}`);
+    if (themeToggleLabel) themeToggleLabel.textContent = nextThemeLabel;
+  };
+
+  updateThemeControl();
+  themeToggle?.addEventListener("click", () => {
+    const nextTheme =
+      document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem("misterdatos-theme", nextTheme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      nextTheme === "light" ? "#fbf9ff" : "#1b1220",
+    );
+    updateThemeControl();
+  });
 
   menuToggle?.addEventListener("click", () => {
     setMenuOpen(navbar?.dataset.menuOpen !== "true");
