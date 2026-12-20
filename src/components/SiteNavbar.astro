@@ -65,7 +65,6 @@ const currentPath = Astro.url.pathname;
         <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
         </svg>
-        <span class="theme-toggle-label">Tema claro</span>
       </button>
     </div>
   </div>
@@ -186,21 +185,20 @@ const currentPath = Astro.url.pathname;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    min-height: 2.75rem;
-    padding: 0.55rem 0.85rem;
-    border: 1px solid rgb(165 136 255 / 38%);
-    border-radius: 999px;
-    background: rgb(165 136 255 / 10%);
-    color: #e0d7ff;
-    font: 600 0.88rem/1.2 system-ui, sans-serif;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-primary-soft);
     cursor: pointer;
-    transition: background-color 180ms ease, border-color 180ms ease;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   .theme-toggle:hover {
-    border-color: var(--color-primary);
-    background: rgb(165 136 255 / 20%);
+    background: rgb(165 136 255 / 12%);
+    color: var(--color-primary);
   }
 
   .theme-toggle:focus-visible {
@@ -209,8 +207,8 @@ const currentPath = Astro.url.pathname;
   }
 
   .theme-icon {
-    width: 1.1rem;
-    height: 1.1rem;
+    width: 1.2rem;
+    height: 1.2rem;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -223,8 +221,6 @@ const currentPath = Astro.url.pathname;
   }
 
   html[data-theme="light"] .theme-toggle {
-    border-color: rgb(110 53 189 / 28%);
-    background: rgb(110 53 189 / 8%);
     color: var(--color-primary);
   }
 
@@ -359,7 +355,6 @@ const currentPath = Astro.url.pathname;
 
     .theme-toggle {
       flex: 0 0 auto;
-      font-size: 0.82rem;
     }
 
     .nav-links a {
@@ -395,7 +390,7 @@ const currentPath = Astro.url.pathname;
   const navBackdrop = document.querySelector<HTMLButtonElement>(".nav-backdrop");
   const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-links a");
   const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-  const themeToggleLabel = themeToggle?.querySelector(".theme-toggle-label");
+  const colorScheme = window.matchMedia("(prefers-color-scheme: light)");
   let previousHtmlOverflowY: string | null = null;
   let previousBodyOverflow: string | null = null;
 
@@ -422,18 +417,17 @@ const currentPath = Astro.url.pathname;
 
   const updateThemeControl = () => {
     const isLight = document.documentElement.dataset.theme === "light";
-    const nextThemeLabel = isLight ? "Tema oscuro" : "Tema claro";
-    themeToggle?.setAttribute("aria-label", `Cambiar al ${nextThemeLabel.toLowerCase()}`);
-    themeToggle?.setAttribute("title", `Cambiar al ${nextThemeLabel.toLowerCase()}`);
-    if (themeToggleLabel) themeToggleLabel.textContent = nextThemeLabel;
+    const nextThemeLabel = isLight ? "oscuro" : "claro";
+    themeToggle?.setAttribute("aria-label", `Cambiar al tema ${nextThemeLabel}`);
+    themeToggle?.setAttribute("title", `Cambiar al tema ${nextThemeLabel}`);
   };
 
   updateThemeControl();
+  colorScheme.addEventListener("change", updateThemeControl);
   themeToggle?.addEventListener("click", () => {
     const nextTheme =
       document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = nextTheme;
-    localStorage.setItem("misterdatos-theme", nextTheme);
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       "content",
       nextTheme === "light" ? "#fbf9ff" : "#1b1220",

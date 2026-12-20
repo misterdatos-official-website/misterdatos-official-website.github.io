@@ -18,18 +18,18 @@ const canonicalUrl = Astro.site
 <meta name="description" content={description} />
 <meta name="theme-color" content="#1b1220" />
 <script is:inline>
-  const savedTheme = localStorage.getItem("misterdatos-theme");
-  const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-  const activeTheme =
-    savedTheme === "light" || savedTheme === "dark"
-      ? savedTheme
-      : prefersLight
-        ? "light"
-        : "dark";
-  document.documentElement.dataset.theme = activeTheme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute(
-    "content",
-    activeTheme === "light" ? "#fbf9ff" : "#1b1220",
+  const colorScheme = window.matchMedia("(prefers-color-scheme: light)");
+  const applyPreferredTheme = (prefersLight) => {
+    const activeTheme = prefersLight ? "light" : "dark";
+    document.documentElement.dataset.theme = activeTheme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      prefersLight ? "#fbf9ff" : "#1b1220",
+    );
+  };
+  applyPreferredTheme(colorScheme.matches);
+  colorScheme.addEventListener("change", (event) =>
+    applyPreferredTheme(event.matches),
   );
 </script>
 <link rel="canonical" href={canonicalUrl} />
